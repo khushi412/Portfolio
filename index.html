@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Khushi Kailash Khandelwal | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* glowing blobs */
+.blob{
+    position:fixed;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:.35;
+    z-index:-1;
+    animation: float 8s infinite ease-in-out alternate;
+}
+
+.blob1{
+    background:#00eaff;
+    top:5%;
+    left:-5%;
+}
+
+.blob2{
+    background:#7c3aed;
+    top:50%;
+    right:-5%;
+}
+
+.blob3{
+    background:#22c55e;
+    bottom:0;
+    left:30%;
+}
+
+@keyframes float{
+    from{transform:translateY(0px);}
+    to{transform:translateY(50px);}
+}
+
+.container{
+    width:88%;
+    max-width:1200px;
+    margin:auto;
+}
+
+section{
+    padding:90px 0;
+}
+
+/* navbar */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:18px 0;
+    backdrop-filter:blur(12px);
+    background:rgba(0,0,0,.2);
+    z-index:999;
+}
+
+.nav-inner{
+    width:88%;
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+    color:#00eaff;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#00eaff;
+}
+
+/* hero */
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.hero img{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #00eaff;
+    box-shadow:0 0 35px #00eaff;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-size:56px;
+    margin-bottom:10px;
+}
+
+.hero h2{
+    color:#00eaff;
+    min-height:38px;
+    margin-bottom:18px;
+    font-size:26px;
+}
+
+.hero p{
+    max-width:760px;
+    margin:auto;
+    color:#cbd5e1;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    margin:8px;
+    padding:14px 28px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.primary{
+    background:#00eaff;
+    color:black;
+}
+
+.primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 20px #00eaff;
+}
+
+.outline{
+    border:2px solid #00eaff;
+    color:#00eaff;
+}
+
+.outline:hover{
+    background:#00eaff;
+    color:black;
+    box-shadow:0 0 20px #00eaff;
+}
+
+/* section title */
+.title{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:55px;
+    color:#00eaff;
+}
+
+/* cards */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    padding:28px;
+    border-radius:18px;
+    backdrop-filter:blur(10px);
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#00eaff;
+    box-shadow:0 0 30px rgba(0,234,255,.2);
+}
+
+.card h3{
+    color:#00eaff;
+    margin-bottom:15px;
+}
+
+/* skills */
+.skill{
+    margin-bottom:25px;
+}
+
+.skill span{
+    display:block;
+    margin-bottom:8px;
+    font-weight:500;
+}
+
+.bar{
+    width:100%;
+    height:10px;
+    background:#1e293b;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    background:linear-gradient(90deg,#00eaff,#7c3aed);
+    border-radius:20px;
+}
+
+/* timeline */
+.timeline{
+    border-left:3px solid #00eaff;
+    padding-left:30px;
+}
+
+.timeline-item{
+    margin-bottom:35px;
+    position:relative;
+}
+
+.timeline-item::before{
+    content:"";
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    background:#00eaff;
+    position:absolute;
+    left:-39px;
+    top:5px;
+}
+
+/* reveal */
+.reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* footer */
+footer{
+    text-align:center;
+    padding:25px;
+    color:#94a3b8;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+/* responsive */
+@media(max-width:768px){
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero h2{
+        font-size:20px;
+    }
+
+    nav ul{
+        display:none;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<nav>
+    <div class="nav-inner">
+        <div class="logo">Khushi.</div>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <img src="Khushi_Photo.jpeg" alt="Profile">
+
+        <h1>Khushi Kailash Khandelwal</h1>
+        <h2 id="typing"></h2>
+
+        <p>
+            Passionate developer skilled in MERN stack, C++, Python, JavaScript,
+            backend APIs, and IoT innovation—building impactful solutions with clean design and strong logic.
+        </p>
+
+        <a href="https://github.com/khushi412" class="btn primary" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/khushi-khandelwal-1346a8294" class="btn outline" target="_blank">LinkedIn</a>
+        <a href="Khushi_Khandelwal_Resume.docx" class="btn primary" target="_blank">Resume</a>
+    </div>
+</section>
+
+<section id="about" class="container reveal">
+    <h2 class="title">About Me</h2>
+    <div class="card">
+        Passionate Full Stack Developer with strong interest in web development,
+        backend engineering, problem solving, and IoT-based solutions. 
+        Skilled in C++, Python, JavaScript, MERN stack, and API integration.
+        I enjoy building practical and user-friendly applications with clean design and efficient functionality.
+    </div>
+</section>
+
+<section id="skills" class="container reveal">
+    <h2 class="title">Skills</h2>
+
+    <div class="skill"><span>C++</span><div class="bar"><div class="fill" style="width:88%"></div></div></div>
+    <div class="skill"><span>Python</span><div class="bar"><div class="fill" style="width:85%"></div></div></div>
+    <div class="skill"><span>JavaScript</span><div class="bar"><div class="fill" style="width:90%"></div></div></div>
+    <div class="skill"><span>React / Node.js</span><div class="bar"><div class="fill" style="width:82%"></div></div></div>
+    <div class="skill"><span>IoT / ESP8266</span><div class="bar"><div class="fill" style="width:78%"></div></div></div>
+</section>
+
+<section id="experience" class="container reveal">
+    <h2 class="title">Experience</h2>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <h3>Full Stack Web Development Intern | Emertxe</h3>
+            <p>Worked on MERN application development, REST APIs, database integration, API testing with Postman, and performance debugging.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>ATL Intern | LAHI</h3>
+            <p>Mentored students on innovative technical projects and activities.Developed leadership, communication, and teamwork skills through collaborative learning sessions.</p>
+        </div>
+    </div>
+</section>
+
+<section id="projects" class="container reveal">
+    <h2 class="title">Projects</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Homely Hub- Full Stack Web Application</h3>
+            <p>Developed leadership, communication, and teamwork skills through collaborative learning sessions.</p>
+            <p>Implemented user authentication, property listing, and booking features with RESTful APIs.</p>
+        </div>
+
+        <div class="card">
+            <h3>Color Mixing Website</h3>
+            <p>Built an interactive website using HTML, CSS, and JavaScript featuring dynamic color generation and responsive UI components.</p>
+        </div>
+
+        <div class="card">
+            <h3>Weather Forecast Website</h3>
+            <p>Built a responsive weather forecasting web application using HTML, CSS, JavaScript, and external API integration for real-time weather data retrieval.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container reveal">
+    <h2 class="title">Certificates & Achievements</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Certifications</h3>
+            <p>• Web Development (Coursera)<br>
+               • IoT & Its Applications – NSTI Hyderabad<br>
+               • German Language – A+ Level</p>
+        </div>
+
+        <div class="card">
+            <h3>Achievements</h3>
+            <p>• Selected for pitch-out at DA-IICT<br>
+               • Conducted Seminar on Web Development<br>
+               • Best Participant Award – RYLA 2020</p>
+        </div>
+
+        <div class="card">
+            <h3>Contact</h3>
+            <p>khushikhandelwal0412@gmail.com</p>
+            <br>
+            <a href="mailto:khushikhandelwal0412@gmail.com" class="btn primary">Contact Me</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 Khushi Kailash Khandelwal | Portfolio
+</footer>
+
+<script>
+/* typing effect */
+const text = [
+"Full Stack Developer",
+"Problem Solver",
+"Tech Explorer"
+];
+
+let i=0;
+let j=0;
+let current="";
+let deleting=false;
+
+function type(){
+    document.getElementById("typing").textContent=current;
+
+    if(!deleting && j<text[i].length){
+        current += text[i][j];
+        j++;
+    }
+    else if(deleting && j>0){
+        current=current.slice(0,-1);
+        j--;
+    }
+    else{
+        deleting=!deleting;
+        if(!deleting){
+            i=(i+1)%text.length;
+        }
+    }
+
+    setTimeout(type,deleting?60:120);
+}
+type();
+
+/* reveal animation */
+window.addEventListener("scroll",()=>{
+    document.querySelectorAll(".reveal").forEach(el=>{
+        let top = el.getBoundingClientRect().top;
+        if(top < window.innerHeight-100){
+            el.classList.add("active");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
